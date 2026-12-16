@@ -4,6 +4,52 @@ Sanjeevani is a unified healthcare, emergency response, and care-coordination pl
 
 ---
 
+## Repository Structure
+
+```text
+Sanjeevani/
+├── client/                     # Frontend application (React + TypeScript + Vite)
+│   ├── public/
+│   │   ├── models/             # face-api.js face detection, landmark & recognition weights
+│   │   ├── manifest.json       # PWA manifest
+│   │   └── sanjeevani-logo.png
+│   ├── src/
+│   │   ├── assets/             # Static assets
+│   │   ├── components/         # Feature & UI components (telemedicine, landing, common, ui, etc.)
+│   │   ├── contexts/           # React contexts (LanguageContext, etc.)
+│   │   ├── hooks/              # Custom hooks
+│   │   ├── integrations/supabase/ # Supabase client & generated types
+│   │   ├── lib/                # Shared utilities
+│   │   ├── locales/            # i18n translation files
+│   │   ├── pages/              # Route pages grouped by role (patient, hospital, pharma, ngo, admin)
+│   │   ├── services/           # Service modules (e.g. geminiService.ts)
+│   │   ├── test/               # Vitest test suite
+│   │   ├── types/              # TypeScript types
+│   │   ├── utils/              # Helpers including pdfReports.ts
+│   │   ├── App.tsx             # Main router and portal routes
+│   │   ├── i18n.ts             # i18next setup
+│   │   └── main.tsx            # App entry point
+│   ├── .env.example            # Frontend environment variable template
+│   ├── index.html
+│   ├── package.json
+│   ├── vercel.json             # Vercel SPA rewrite rules (set Vercel Root Directory to `client`)
+│   └── vite.config.ts          # Vite config (port 8080, @ -> ./src)
+├── server/                     # Backend services & Supabase configuration
+│   ├── supabase/
+│   │   ├── config.toml         # Supabase project & Edge Function configuration
+│   │   ├── functions/
+│   │   │   ├── create-auth-user/      # Auth user creation Edge Function
+│   │   │   └── generate-fitness-plan/ # Gemini-powered fitness plan generator Edge Function
+│   │   └── migrations/         # Timestamped SQL database migrations
+│   ├── .env.example            # Backend environment variable template
+│   ├── package.json
+│   └── reminderService.js      # Cron service sending WhatsApp medication reminders via Twilio
+├── .gitignore
+└── README.md
+```
+
+---
+
 ## Core Portals & Implemented Features
 
 ### 1. Public & Emergency QR Access
@@ -33,7 +79,7 @@ Sanjeevani is a unified healthcare, emergency response, and care-coordination pl
 
 ### 4. Pharmacy Portal (`/pharma/dashboard`)
 - **Dashboard & Financial Operations**: Pharmacy overview, revenue tracking (`revenue`), settlement statements (`statements`), bank details (`bank`), and onboarding agreement (`agreement`).
-- **Planned / Placeholder Sections**: Routes exist for `prescriptions`, `orders`, and `settings` (`src/App.tsx`).
+- **Planned / Placeholder Sections**: Routes exist for `prescriptions`, `orders`, and `settings` (`client/src/App.tsx`).
 
 ### 5. NGO Portal (`/ngo/dashboard`)
 - **Sponsorship & Patient Support**: NGO registration (`/ngo/register`), NGO overview, and sponsored patients management (`patients`).
@@ -47,61 +93,23 @@ Sanjeevani is a unified healthcare, emergency response, and care-coordination pl
 
 | Layer | Technologies |
 | --- | --- |
-| **Frontend** | React 18, TypeScript, Vite (SWC), Tailwind CSS, shadcn/ui (Radix UI), Lucide Icons |
+| **Frontend (`client/`)** | React 18, TypeScript, Vite (SWC), Tailwind CSS, shadcn/ui (Radix UI), Lucide Icons |
 | **Routing & State** | React Router v6, TanStack React Query |
-| **Backend & Database** | Supabase (PostgreSQL, Auth, Realtime, Migrations, Deno Edge Functions) |
+| **Backend & Database (`server/supabase/`)** | Supabase (PostgreSQL, Auth, Realtime, Migrations, Deno Edge Functions) |
 | **AI Services** | Google Gemini (`@google/generative-ai`, `@google/genai`) — `gemini-2.5-flash` (client) & `gemini-2.0-flash` (Edge Function) |
 | **Telemedicine** | Agora RTC (`agora-rtc-react`, `agora-rtc-sdk-ng`) |
 | **Maps, Charts & PDFs** | Leaflet / React Leaflet, Recharts, jsPDF & jspdf-autotable |
-| **Biometrics & QR** | `face-api.js` (models in `public/models/`), `html5-qrcode`, `qrcode.react` |
+| **Biometrics & QR** | `face-api.js` (models in `client/public/models/`), `html5-qrcode`, `qrcode.react` |
 | **Internationalization** | `i18next`, `react-i18next` (resources: `en`, `hi`, `gu`, `mr`, `raj`; UI switcher: `en`, `hi`, `gu`, `mr`) |
-| **Reminders Daemon** | Node.js, `node-cron`, Twilio WhatsApp (`reminderService.js`) |
-
----
-
-## Project Structure
-
-```text
-Sanjeevani/
-├── public/
-│   ├── models/                 # face-api.js face detection, landmark & recognition weights
-│   ├── manifest.json           # PWA manifest
-│   └── sanjeevani-logo.png
-├── src/
-│   ├── assets/                 # Static assets
-│   ├── components/             # Feature & UI components (telemedicine, landing, common, ui, etc.)
-│   ├── contexts/               # React contexts (LanguageContext, etc.)
-│   ├── hooks/                  # Custom hooks
-│   ├── integrations/supabase/  # Supabase client & types
-│   ├── lib/                    # Shared utilities
-│   ├── locales/                # i18n translation files
-│   ├── pages/                  # Route pages grouped by role (patient, hospital, pharma, ngo, admin)
-│   ├── services/               # Service modules (e.g. geminiService.ts)
-│   ├── test/                   # Vitest test suite
-│   ├── types/                  # TypeScript types
-│   ├── utils/                  # Helpers including pdfReports.ts
-│   ├── App.tsx                 # Main router and portal routes
-│   ├── i18n.ts                 # i18next setup
-│   └── main.tsx                # App entry point
-├── supabase/
-│   ├── config.toml             # Supabase project & Edge Function configuration
-│   ├── functions/
-│   │   ├── create-auth-user/   # Auth user creation Edge Function
-│   │   └── generate-fitness-plan/ # Gemini-powered fitness plan generator Edge Function
-│   └── migrations/             # Timestamped SQL database migrations
-├── reminderService.js          # Cron service sending WhatsApp medication reminders via Twilio
-├── vercel.json                 # Vercel SPA rewrite rules
-├── vite.config.ts              # Vite config (port 8080, @ -> ./src)
-└── package.json                # Dependencies & npm scripts
-```
+| **Reminders Daemon (`server/`)** | Node.js, `node-cron`, Twilio WhatsApp (`server/reminderService.js`) |
 
 ---
 
 ## Environment Variables
 
-Create a `.env` file in the project root (never commit secrets to version control):
+Never commit real `.env` files to version control. Templates are provided at `client/.env.example` and `server/.env.example`.
 
-### Frontend (`.env`)
+### Frontend (`client/.env`)
 ```env
 VITE_SUPABASE_PROJECT_ID=
 VITE_SUPABASE_URL=
@@ -110,17 +118,19 @@ VITE_GEMINI_API_KEY=
 VITE_AGORA_APP_ID=
 ```
 
-### Supabase Edge Functions (`generate-fitness-plan`)
+### Reminder Service (`server/.env`)
+```env
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+```
+
+### Supabase Edge Functions (`server/supabase/functions/generate-fitness-plan`)
 Configure these secrets in your Supabase project:
 - `GEMINI_API_KEY`
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
-
-### Medication Reminder Service (`reminderService.js`)
-Required when running `npm run reminders`:
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `TWILIO_ACCOUNT_SID`
-- `TWILIO_AUTH_TOKEN`
 
 ---
 
@@ -129,27 +139,36 @@ Required when running `npm run reminders`:
 ### Prerequisites
 - Node.js 20+ and npm
 
-### Install & Run Development Server
+### 1. Run the Frontend (`client/`)
 ```bash
+cd client
+cp .env.example .env   # fill in your keys
 npm install
 npm run dev
 ```
-The app runs at `http://localhost:8080`.
+The frontend runs at `http://localhost:8080`.
 
-### Available Scripts
+#### Frontend Scripts (`client/`)
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start Vite development server on port `8080` |
-| `npm run build` | Build production bundle into `dist/` |
+| `npm run build` | Build production bundle into `client/dist/` |
 | `npm run build:dev` | Build bundle using development mode |
 | `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint across the repository |
+| `npm run lint` | Run ESLint across `client/` |
 | `npm run test` | Run Vitest unit tests once (`vitest run`) |
 | `npm run test:watch` | Run Vitest in watch mode |
-| `npm run reminders` | Start `reminderService.js` cron job for WhatsApp medication reminders |
+
+### 2. Run the Reminder Service (`server/`)
+```bash
+cd server
+cp .env.example .env   # fill in your Supabase & Twilio credentials
+npm install
+npm start
+```
 
 ---
 
 ## Deployment
 
-- **Vercel**: Configured via `vercel.json` (rewrites all routes to `/index.html`, builds with `npm run build` into `dist/`).
+- **Vercel**: Set **Root Directory** to `client` in your Vercel project settings. `client/vercel.json` handles SPA rewrites to `/index.html`, and builds run `npm run build` outputting `dist/`.

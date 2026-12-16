@@ -1,5 +1,5 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "sanjeevani-client",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,12 +10,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "reminders": "node reminderService.js"
+    "test:watch": "vitest"
   },
   "dependencies": {
-    "@capacitor/cli": "^8.2.0",
-    "@capacitor/core": "^8.2.0",
     "@google/genai": "^1.46.0",
     "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^3.10.0",
@@ -54,7 +51,6 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^3.6.0",
-    "dotenv": "^17.3.1",
     "embla-carousel-react": "^8.6.0",
     "face-api.js": "^0.22.2",
     "html5-qrcode": "^2.3.8",
@@ -65,10 +61,7 @@
     "jspdf-autotable": "^5.0.7",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.462.0",
-    "moment": "^2.30.1",
     "next-themes": "^0.3.0",
-    "node-cron": "^4.2.1",
-    "node-fetch": "^3.3.2",
     "qrcode.react": "^4.2.0",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
@@ -82,7 +75,6 @@
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
-    "twilio": "^5.13.0",
     "vaul": "^0.9.9",
     "zod": "^3.25.76"
   },
