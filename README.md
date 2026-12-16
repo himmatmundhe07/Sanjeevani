@@ -56,14 +56,13 @@ Sanjeevani is a unified healthcare, emergency response, and care-coordination pl
 | **Biometrics & QR** | `face-api.js` (models in `public/models/`), `html5-qrcode`, `qrcode.react` |
 | **Internationalization** | `i18next`, `react-i18next` (resources: `en`, `hi`, `gu`, `mr`, `raj`; UI switcher: `en`, `hi`, `gu`, `mr`) |
 | **Reminders Daemon** | Node.js, `node-cron`, Twilio WhatsApp (`reminderService.js`) |
-| **Mobile Wrapper** | Capacitor (`capacitor.config.ts`, `com.sanjeevani.app`) |
 
 ---
 
 ## Project Structure
 
 ```text
-Sanjeevani_4-Bits/
+Sanjeevani/
 ├── public/
 │   ├── models/                 # face-api.js face detection, landmark & recognition weights
 │   ├── manifest.json           # PWA manifest
@@ -91,8 +90,6 @@ Sanjeevani_4-Bits/
 │   │   └── generate-fitness-plan/ # Gemini-powered fitness plan generator Edge Function
 │   └── migrations/             # Timestamped SQL database migrations
 ├── reminderService.js          # Cron service sending WhatsApp medication reminders via Twilio
-├── capacitor.config.ts         # Capacitor configuration (webDir: dist)
-├── netlify.toml                # Netlify build & SPA redirect rules
 ├── vercel.json                 # Vercel SPA rewrite rules
 ├── vite.config.ts              # Vite config (port 8080, @ -> ./src)
 └── package.json                # Dependencies & npm scripts
@@ -155,6 +152,4 @@ The app runs at `http://localhost:8080`.
 
 ## Deployment
 
-- **Netlify**: Configured via `netlify.toml` (`npm run build`, publishes `dist/`, Node 20, SPA fallback to `/index.html`).
-- **Vercel**: Configured via `vercel.json` (rewrites all routes to `/index.html`).
-- **Mobile (Capacitor)**: Configured via `capacitor.config.ts` (`appId: "com.sanjeevani.app"`, `webDir: "dist"`).
+- **Vercel**: Configured via `vercel.json` (rewrites all routes to `/index.html`, builds with `npm run build` into `dist/`).
