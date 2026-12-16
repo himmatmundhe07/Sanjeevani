@@ -19,14 +19,11 @@ interface VideoCallProps {
   userName?: string;
 }
 
-const VideoCallContent = ({ channelName, onClose, userName }: VideoCallProps) => {
+const VideoCallContent = ({ channelName, onClose, userName, appId }: VideoCallProps & { appId: string }) => {
   const [micOn, setMic] = useState(true);
   const [videoOn, setVideo] = useState(true);
   const [isFullScreen, setIsFullScreen] = useState(false);
-  
-  // HARDCODED FALLBACK FOR HACKATHON RELIABILITY
-  const appId = import.meta.env.VITE_AGORA_APP_ID || "a0a40d7a5e6a44af8760267a2374ab0b";
-  
+
   // Join the channel
   const { isLoading: isJoining, error: joinError } = useJoin({
     appid: appId,
@@ -135,10 +132,31 @@ const VideoCallContent = ({ channelName, onClose, userName }: VideoCallProps) =>
   );
 };
 
-export const VideoCall = (props: VideoCallProps) => (
-  <AgoraRTCProvider client={client}>
-    <VideoCallContent {...props} />
-  </AgoraRTCProvider>
-);
+export const VideoCall = (props: VideoCallProps) => {
+  const appId = import.meta.env.VITE_AGORA_APP_ID;
+
+  if (!appId) {
+    return (
+      <div className="relative bg-slate-900 overflow-hidden flex flex-col items-center justify-center rounded-2xl h-[500px] w-full border border-slate-700 p-6 text-center">
+        <p className="text-red-400 font-medium mb-2">Video Call Unavailable</p>
+        <p className="text-slate-400 text-sm mb-4">
+          Missing VITE_AGORA_APP_ID environment variable.
+        </p>
+        <button
+          onClick={props.onClose}
+          className="px-4 py-2 rounded-lg bg-slate-700 text-white hover:bg-slate-600 text-sm"
+        >
+          Close
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <AgoraRTCProvider client={client}>
+      <VideoCallContent {...props} appId={appId} />
+    </AgoraRTCProvider>
+  );
+};
 
 export default VideoCall;
